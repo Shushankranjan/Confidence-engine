@@ -1,0 +1,113 @@
+# Confidence Integrity Engine - Backend Dependencies
+# Python 3.10+
+
+# ============================================================================
+# WEB FRAMEWORK
+# ============================================================================
+fastapi==0.109.0              # Modern async web framework with WebSocket support
+uvicorn[standard]==0.27.0     # ASGI server with WebSocket support
+python-multipart==0.0.6       # File upload support
+websockets==12.0              # WebSocket client/server
+
+# ============================================================================
+# DATA VALIDATION & SERIALIZATION
+# ============================================================================
+pydantic==2.5.3               # Data validation using Python type annotations
+pydantic-settings==2.1.0      # Settings management from environment variables
+
+# ============================================================================
+# AUDIO PROCESSING - CORE
+# ============================================================================
+numpy>=2.1.0                # Numerical computing foundation
+scipy>=1.14.0               # Signal processing (FFT, filtering, etc.)
+librosa==0.10.1              # Audio analysis (pitch tracking, feature extraction)
+soundfile==0.12.1            # Audio file I/O (WAV, FLAC)
+resampy==0.4.2               # Audio resampling (bundled with librosa)
+
+# ============================================================================
+# AUDIO PROCESSING - SPECIALIZED
+# ============================================================================
+praat-parselmouth==0.4.3     # Praat wrapper for jitter/shimmer (gold standard)
+# WHY PARSELMOUTH: Implements Praat's proven algorithms for voice quality metrics
+# Alternatives considered:
+#   - python-speech-features (basic, missing jitter/shimmer)
+#   - pyAudioAnalysis (less accurate for prosody)
+
+# ============================================================================
+# DATA PERSISTENCE
+# ============================================================================
+# Using JSON files for MVP (no database needed yet)
+# If scaling needed, add: sqlalchemy, databases, asyncpg
+
+# ============================================================================
+# UTILITIES
+# ============================================================================
+python-dotenv==1.0.0         # Load .env files
+aiofiles==23.2.1             # Async file operations
+python-json-logger==2.0.7    # Structured JSON logging
+
+# ============================================================================
+# TESTING
+# ============================================================================
+pytest==7.4.3                # Testing framework
+pytest-asyncio==0.21.1       # Async test support
+pytest-cov==4.1.0            # Code coverage
+httpx==0.26.0                # Async HTTP client for testing API
+faker==22.0.0                # Generate fake test data
+
+# ============================================================================
+# DEVELOPMENT TOOLS
+# ============================================================================
+black==23.12.1               # Code formatter
+flake8==7.0.0                # Linter
+mypy==1.8.0                  # Static type checker
+pre-commit==3.6.0            # Git hooks for code quality
+
+# ============================================================================
+# OPTIONAL: PERFORMANCE MONITORING
+# ============================================================================
+# prometheus-client==0.19.0  # Metrics export (if deploying to production)
+# sentry-sdk==1.39.2         # Error tracking (if deploying to production)
+
+# ============================================================================
+# NOTES ON KEY DEPENDENCIES
+# ============================================================================
+
+# WHY PARSELMOUTH (not pure librosa)?
+# - Jitter/shimmer calculations require Praat's specific algorithms
+# - Praat is the academic gold standard (30+ years of research)
+# - Parselmouth gives us Praat accuracy with Python convenience
+# - Librosa is great for spectral features but lacks voice quality metrics
+
+# WHY LIBROSA (not pure scipy)?
+# - Optimized pitch tracking (YIN algorithm)
+# - Built-in audio resampling and normalization
+# - Spectral feature extraction (MFCC, chroma, etc. for future ML)
+# - Well-tested on speech data
+
+# WHY FASTAPI (not Flask)?
+# - Native async/await support (critical for WebSocket streaming)
+# - Automatic OpenAPI docs generation
+# - Pydantic integration for type-safe validation
+# - Better performance under concurrent connections
+
+# ============================================================================
+# INSTALLATION NOTES
+# ============================================================================
+
+# Ubuntu/Debian prerequisites:
+#   sudo apt-get install python3-dev portaudio19-dev ffmpeg
+
+# macOS prerequisites:
+#   brew install portaudio ffmpeg
+
+# Windows prerequisites:
+#   Download FFmpeg from https://ffmpeg.org/download.html
+#   Add to PATH
+
+# Install all dependencies:
+#   pip install -r requirements.txt
+
+# Verify installation:
+#   python -c "import parselmouth; print(parselmouth.__version__)"
+#   python -c "import librosa; print(librosa.__version__)"

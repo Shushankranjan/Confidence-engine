@@ -1,0 +1,9 @@
+{
+  "user_id": "alice_123",
+  "calibrated_at": "2026-02-10T10:30:00Z",
+  "features": {
+    "jitter_mean": 0.0012,
+    "jitter_std": 0.0003,
+    "shimmer_mean": 0.045
+  }
+}
