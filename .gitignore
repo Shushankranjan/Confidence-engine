@@ -125,3 +125,16 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Large files
+*.so
+*.dylib
